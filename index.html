@@ -1281,6 +1281,236 @@ window.addEventListener('scroll',()=>{
 <script
   src="https://www.highrevenueformat.com/363c1cc9d8a981f40572b880c613d433/invoke.js">
 </script>
+  
+<!-- =========================
+     DEBTTRACK RWANDA POPUP
+========================== -->
+
+<style>
+#debtTrackPopup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(2, 8, 23, .80);
+  backdrop-filter: blur(7px);
+}
+
+#debtTrackPopup .debt-card {
+  position: relative;
+  width: min(100%, 430px);
+  padding: 30px 25px 22px;
+  border-radius: 24px;
+  text-align: center;
+  color: #eaf7ff;
+  background: linear-gradient(145deg,#071a35,#0b3158,#075b79);
+  border: 1px solid rgba(0,229,255,.45);
+  box-shadow: 0 24px 80px rgba(0,0,0,.48);
+  animation: debtPopupIn .35s ease-out;
+}
+
+#debtTrackPopup .debt-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  color: white;
+  background: rgba(255,255,255,.13);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#debtTrackPopup .debt-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin: 5px auto 15px;
+  border-radius: 18px;
+  color: #061426;
+  background: linear-gradient(135deg,#00e5ff,#55a7ff);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+#debtTrackPopup h2 {
+  color: white;
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+#debtTrackPopup p {
+  color: #c9dced;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+#debtTrackPopup .debt-tag {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+  border-radius: 30px;
+  color: #8df3ff;
+  background: rgba(0,229,255,.10);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#debtTrackPopup .debt-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+#debtTrackPopup .debt-features span {
+  padding: 7px 10px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.08);
+  font-size: 11px;
+}
+
+#debtTrackPopup .debt-visit {
+  display: block;
+  padding: 14px;
+  border-radius: 13px;
+  color: #041321;
+  background: linear-gradient(100deg,#00e5ff,#70b8ff);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+#debtTrackPopup .debt-countdown {
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+#debtTrackPopup strong {
+  color: #8df3ff;
+}
+
+@keyframes debtPopupIn {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+</style>
+
+<div id="debtTrackPopup" aria-hidden="true">
+  <div class="debt-card" role="dialog"
+       aria-modal="true" aria-labelledby="debtTrackTitle">
+
+    <button class="debt-close" id="debtTrackClose"
+            type="button" aria-label="Close">&times;</button>
+
+    <div class="debt-icon">D</div>
+
+    <div class="debt-tag">SMART DEBT MANAGEMENT</div>
+
+    <h2 id="debtTrackTitle">Meet DebtTrack Rwanda</h2>
+
+    <p>
+      Keep debt records organised and follow payments
+      more easily with DebtTrack Rwanda.
+    </p>
+
+    <div class="debt-features">
+      <span>✓ Track records</span>
+      <span>✓ Follow payments</span>
+      <span>✓ Stay organised</span>
+    </div>
+
+    <a class="debt-visit"
+       href="https://debt-tracking-hub-frontend.onrender.com/"
+       target="_blank" rel="noopener noreferrer">
+      Explore DebtTrack Rwanda ↗
+    </a>
+
+    <p class="debt-countdown">
+      This popup closes automatically in
+      <strong id="debtTrackSeconds">20</strong>s
+    </p>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  const popup = document.getElementById("debtTrackPopup");
+  const closeBtn = document.getElementById("debtTrackClose");
+  const secondsText = document.getElementById("debtTrackSeconds");
+
+  let countdownTimer = null;
+  let remaining = 20;
+
+  function closeDebtPopup() {
+    popup.style.display = "none";
+    popup.setAttribute("aria-hidden", "true");
+
+    if (countdownTimer) {
+      clearInterval(countdownTimer);
+    }
+  }
+
+  function showDebtPopup() {
+
+    if (sessionStorage.getItem("debttrack_popup_seen")) {
+      return;
+    }
+
+    const visitor = document.getElementById("visitorPopup");
+
+    // Wait until the visitor form is closed
+    if (visitor && getComputedStyle(visitor).display !== "none") {
+      setTimeout(showDebtPopup, 5000);
+      return;
+    }
+
+    sessionStorage.setItem("debttrack_popup_seen", "1");
+
+    popup.style.display = "flex";
+    popup.setAttribute("aria-hidden", "false");
+
+    remaining = 20;
+    secondsText.textContent = remaining;
+
+    countdownTimer = setInterval(function () {
+      remaining--;
+      secondsText.textContent = remaining;
+
+      if (remaining <= 0) {
+        closeDebtPopup();
+      }
+    }, 1000);
+  }
+
+  // Show after 45 seconds
+  setTimeout(showDebtPopup, 45000);
+
+  closeBtn.addEventListener("click", closeDebtPopup);
+
+  popup.addEventListener("click", function (event) {
+    if (event.target === popup) {
+      closeDebtPopup();
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" &&
+        popup.style.display === "flex") {
+      closeDebtPopup();
+    }
+  });
+
+})();
+</script>
+
 
 </body>
 </html>
